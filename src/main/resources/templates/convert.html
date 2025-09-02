@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Конвертер валют</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>Конвертер валют</h1>
+        <p class="subtitle">Выберите валюты и укажите сумму</p>
+
+        <form class="form" method="post" action="/convert">
+            <input class="input" type="number" step="any" min="0" name="amount" placeholder="Сумма" required>
+
+            <label>Из валюты</label>
+            <select class="select" name="from">
+                <option value="USD" th:selected="${from} == 'USD'">USD</option>
+                <option value="EUR" th:selected="${from} == 'EUR'">EUR</option>
+                <option value="RUB" th:selected="${from} == 'RUB'">RUB</option>
+            </select>
+
+            <label>В валюту</label>
+            <select class="select" name="to">
+                <option value="USD" th:selected="${to} == 'USD'">USD</option>
+                <option value="EUR" th:selected="${to} == 'EUR'">EUR</option>
+                <option value="RUB" th:selected="${to} == 'RUB'">RUB</option>
+            </select>
+
+            <button class="button primary" type="submit">Конвертировать</button>
+        </form>
+
+        <div class="result" th:if="${converted} != null">
+            <h2>Результат</h2>
+            <p>
+                <span th:text="${amount}">0</span>
+                <span th:text="${from}">CUR</span>
+                =
+                <strong th:text="${converted}">0</strong>
+                <span th:text="${to}">CUR</span>
+            </p>
+        </div>
+
+        <div class="nav">
+            <a class="button" href="/">На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
